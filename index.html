@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1f8f5">
+  <title>Campus</title>
+  <script>if (/\bwv\b/i.test(navigator.userAgent)) document.documentElement.classList.add('native-app');</script>
+  <style>
+    :root{--green:#258c64;--green-dark:#1b7754;--ink:#405166;--muted:#718096;--paper:#fff;--mint:#eef7f3;--line:#e4ebe7;--shadow:0 3px 10px #1b39241f;--nav:#303030}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--mint)}body{max-width:520px;margin:0 auto;min-height:100dvh;box-shadow:0 0 24px #10203012;overflow:hidden}
+    button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #73c6a2;outline-offset:2px}
+    .topbar{height:66px;background:#fff;display:grid;grid-template-columns:52px 1fr 48px;align-items:center;padding:0 14px;position:sticky;top:0;z-index:5}
+    .icon-btn{background:transparent;color:var(--green);font-size:27px;line-height:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;transition:background .16s,transform .16s}.icon-btn:active{background:#e7f4ed;transform:scale(.93)}.title{margin:0;text-align:center;font-size:21px;font-weight:400;letter-spacing:.1px}
+    main{position:relative;isolation:isolate;min-height:calc(100dvh - 66px);padding:18px 16px 34px;background:linear-gradient(160deg,#f0f8f4 0%,#f6f8f6 46%,#eef7f3 100%)}.campus-watermark{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.42}
+    .screen{position:relative;display:none;animation:screenIn .2s ease both}.screen.active{display:block}@keyframes screenIn{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .welcome{min-height:calc(100dvh - 66px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#fff;margin:-18px -16px -34px;padding:24px}.welcome h2{font-size:25px;margin:0 0 30px;font-weight:700}.primary{background:var(--green);color:#fff;border-radius:17px;padding:14px 34px;font-size:18px;font-weight:600;box-shadow:0 3px 8px #16805a26;transition:transform .16s,background .16s}.primary:active{transform:scale(.97);background:var(--green-dark)}
+    .demo-banner{display:flex;gap:9px;align-items:center;background:#e8f4ed;color:#326b53;border:1px solid #cfe5d8;border-radius:12px;padding:10px 12px;margin:0 0 14px;font-size:12px;line-height:1.35}.demo-dot{width:8px;height:8px;border-radius:50%;background:#3c9b68;flex:none}
+    .period-wrap{display:flex;justify-content:center;margin:2px 0 18px}.period{min-width:235px;border-radius:17px;background:#fff;box-shadow:var(--shadow);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font-size:20px}.chevron{color:var(--green);transition:transform .2s;font-size:20px}.period.open .chevron{transform:rotate(180deg)}.period-menu{display:none;background:white;border-radius:14px;box-shadow:var(--shadow);margin:-9px auto 16px;max-width:280px;overflow:hidden}.period-menu.show{display:block;animation:screenIn .16s ease}.period-option{display:block;background:white;width:100%;text-align:left;padding:13px 18px;border-bottom:1px solid var(--line)}.period-option.selected{color:var(--green);font-weight:700;background:#f1f8f4}
+    .course-card{background:var(--paper);border:1px solid #e8eeeb;border-radius:20px;box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden}.attendance-card{background:var(--paper);border:1px solid #e8eeeb;border-radius:20px;box-shadow:var(--shadow);margin:0 0 20px;overflow:hidden}.course-head{display:grid;grid-template-columns:92px 1fr 30px;gap:9px;align-items:center;padding:15px 14px;min-height:104px;width:100%;background:#fff;text-align:left}.course-code{text-align:center;font-size:15px;font-weight:700}.book{display:block;height:35px;line-height:1}.book svg{width:49px;height:34px}.course-name{font-size:20px;font-weight:700;line-height:1.12;color:var(--ink)}.course-meta{font-size:14px;margin-top:5px;color:#536276}.course-arrow{color:var(--green);font-size:21px;transition:transform .22s}.course-card.expanded .course-arrow{transform:rotate(180deg)}.grade-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}.course-card.expanded .grade-panel{grid-template-rows:1fr}.grade-inner{overflow:hidden}.grades{margin:0 12px 12px;padding:11px 12px;background:#fff;border:1px solid #eef1ef;border-radius:15px}.formula{font-size:15px;margin:0 0 7px}.warning-mark{color:#dba318;font-weight:700}.grades h3{font-size:19px;margin:0 0 11px}.grade-row{display:grid;grid-template-columns:1fr 66px 55px;gap:6px;align-items:center;padding:8px 0;font-size:15px;border-bottom:0}.grade-row:last-child{border-bottom:0}.grade-val{text-align:right;font-weight:700;width:100%;border:0;background:transparent;font-family:inherit;font-size:15px;color:inherit;padding:1px 0;white-space:nowrap;user-select:none}.grade-val::-webkit-outer-spin-button,.grade-val::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    .section-title{font-size:16px;font-weight:700;margin:5px 2px 14px}.att-list{display:flex;flex-direction:column;gap:20px}.attendance-card{transition:transform .18s;}.attendance-card:active{transform:scale(.992)}.att-head{display:grid;grid-template-columns:95px 1fr 24px;gap:12px;align-items:center;text-align:left;background:white;width:100%;padding:16px 14px;min-height:100px}.att-left{text-align:center}.att-code{font-weight:700;font-size:14px}.percent{color:#54a566;font-weight:800;font-size:23px;margin-top:2px}.att-course{font-weight:700;font-size:17.5px;line-height:1.2;margin-bottom:3px}.att-meta{font-size:12.5px;margin-top:6px;white-space:nowrap;color:#516175;letter-spacing:.15px}.att-arrow{color:#999;font-size:20px;transition:transform .16s}.attendance-card.open .att-arrow{transform:rotate(90deg)}.weeks{max-height:0;overflow:hidden;transition:max-height .24s ease,opacity .18s;opacity:0;background:#fff}.attendance-card.open .weeks{max-height:1200px;opacity:1;border-top:1px solid #edf0ee}.week-row{display:grid;grid-template-columns:32px 1fr 20px;align-items:center;gap:18px;padding:10px 10px;border-bottom:1px solid #f1f3f1;min-height:58px}.week-check{width:27px;height:27px;padding:0;border:2px solid #55ad68;border-radius:50%;background:transparent;color:#55ad68;font-size:18px;font-weight:600;line-height:1;display:grid;place-items:center;cursor:default;user-select:none}.week-date{font-size:14px;color:#576577}.week-date strong{display:block;font-size:17px;font-weight:500;color:#4c596a;margin-bottom:2px}.week-state{color:#405166;font-weight:500;text-align:center;font-size:18px}
+    .schedule-tools{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 15px}.segmented{display:flex;border:1px solid #e6edeb;border-radius:14px;overflow:hidden;background:#fff}.segmented button{padding:10px 17px;background:#fff;color:#92999f;font-size:13px}.segmented button.selected{background:#e8f4ed;color:var(--green);font-weight:700}.weekbar{margin:0 -16px 12px;background:#dceffc;padding:11px 10px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center;text-align:center;font-weight:600}.weekbar button{background:transparent;font-size:23px;color:#101820}.days{display:grid;grid-template-columns:46px repeat(7,minmax(0,1fr));align-items:center;text-align:center;background:#fff;border-bottom:1px solid #d7dfdf;margin:0 -16px 0;padding:6px 8px 6px 2px}.days-spacer{height:100%}.day{font-size:11px;color:#202a31;background:transparent;border:0;padding:0;cursor:pointer;min-width:0}.day b{display:block;font-size:13px;margin:4px 0 0}.day.today b{background:#f26532;border-radius:50%;color:#fff;width:28px;height:28px;line-height:28px;margin:4px auto 0}.day.selected-day:not(.today) b{background:#e8f4ed;color:var(--green);border-radius:50%;width:28px;height:28px;line-height:28px;margin:4px auto 0;font-weight:700}
+    .agenda{display:grid;grid-template-columns:46px minmax(0,1fr);align-items:start;background:#fff;margin:0 -16px;padding:0 8px 18px 2px}.timecol{display:grid;grid-template-rows:repeat(24,33px);color:#506074;font-size:11px;text-align:right;padding-right:6px}.time-label{transform:translateY(-7px);line-height:1;white-space:nowrap}.time-label.first{transform:translateY(2px)}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(24,33px);position:relative;background-image:linear-gradient(to bottom,#dce0e0 1px,transparent 1px),linear-gradient(to right,#e6e9e8 1px,transparent 1px);background-size:100% 33px,calc(100% / 7) 100%;border-top:1px solid #dce0e0;border-right:1px solid #e6e9e8;min-width:0}.event{margin:1px 2px;padding:5px 4px;border-radius:9px;color:#fff;font-size:10px;line-height:1.15;overflow:hidden;z-index:1;box-shadow:0 1px 3px #2222;min-width:0}.event b{display:block;font-size:9.5px;margin-bottom:3px;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day-view{display:none;background:#fff;margin:0 -16px;padding:12px 16px 22px}.day-view.show{display:block}.day-view-title{font-size:14px;font-weight:700;color:var(--ink);margin:0 0 10px;text-transform:capitalize}.day-event{border-left:5px solid var(--event);padding:9px 11px;margin:8px 0;border-radius:8px;background:#f6f8f7;font-size:14px}.day-event span{font-size:12px;color:#748090;display:block;margin-bottom:4px}.day-event{border-left:5px solid var(--event);padding:9px 10px;margin:7px 0;border-radius:8px;background:#f6f8f7;font-size:14px}.day-event span{font-size:12px;color:#748090;display:block;margin-bottom:4px}
+    .drawer-scrim{position:fixed;inset:0;background:#10182077;z-index:10;opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}.drawer-scrim.show{opacity:1;visibility:visible}.drawer{position:fixed;left:0;top:0;bottom:0;width:min(84vw,380px);background:#fff;z-index:11;transform:translateX(-102%);transition:transform .24s cubic-bezier(.2,.8,.2,1);box-shadow:8px 0 30px #10203024;overflow:auto}.drawer.show{transform:translateX(0)}.profile{padding:42px 22px 18px;background:#fff;color:var(--ink);border-bottom:1px solid #edf0ee}.avatar{width:58px;height:58px;border-radius:50%;background:#fff;border:2px solid #d9e5df;display:grid;place-items:center;font-size:27px;margin-bottom:11px}.profile-name{font-size:17px;font-weight:700}.profile-code{font-size:13px;color:#566579;margin-top:4px}.menu{padding:10px 10px 20px}.menu-item{width:100%;display:flex;align-items:center;gap:13px;background:#fff;text-align:left;border-radius:11px;padding:13px 12px;font-size:15px;color:#465668;transition:background .16s}.menu-item:hover,.menu-item.current{background:#fff;color:#465668}.menu-icon{width:22px;text-align:center;color:var(--green);font-size:18px}.menu-divider{height:1px;background:#edf0ee;margin:7px 10px}
+    @media(min-width:521px){body{border-left:1px solid #e7ece9;border-right:1px solid #e7ece9}.drawer{left:calc(50% - 260px)}}
+    @media(max-width:390px){main{padding-left:12px;padding-right:12px}.course-head{grid-template-columns:78px 1fr 24px;padding:13px 10px}.course-name{font-size:18px}.att-head{grid-template-columns:82px 1fr 20px}.att-course{font-size:17px}.att-meta{font-size:11px}.event{font-size:9px;padding:4px 3px}.days{grid-template-columns:40px repeat(7,minmax(0,1fr))}.agenda{grid-template-columns:40px minmax(0,1fr)}.timecol{font-size:10px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+    .native-app body{min-height:100dvh}
+    .course-card{border:0}.grades{border:0;border-radius:0}.grades h3{font-size:15px;margin:0 0 8px}.formula{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;line-height:1.25;margin:0 0 9px}.measure-icon{width:27px;height:27px;flex:0 0 27px;margin-top:1px}.measure-icon svg{width:100%;height:100%}.grade-row{grid-template-columns:34% 1fr auto;gap:8px;align-items:center;padding:3px 0;min-height:30px;font-size:13.5px;border-bottom:0}.grade-row:last-child{border-bottom:0}.grade-val{font-size:13.5px}.course-name,.course-meta{display:block}.week-row{border-bottom:0}.att-left{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-width:80px}.att-code{display:block;white-space:nowrap;word-break:keep-all;font-size:15px}.att-course{display:block}.att-meta{display:block;white-space:nowrap}
+    body{position:relative}.drawer-scrim{position:absolute}.drawer{position:absolute;left:0;top:0;bottom:0;width:85%;max-width:calc(100% - 56px)}
+    @media(max-width:520px){body{width:100vw;height:100dvh;min-height:100dvh;max-width:none;margin:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:none}main{flex:1;min-height:0;overflow-y:auto}}
+    @media(min-width:521px){html{height:100%;display:grid;place-items:center;background:var(--mint)}body{width:min(100vw,56.25vh);height:min(100vh,177.7778vw);min-height:0;max-width:520px;margin:auto;display:flex;flex-direction:column;overflow:hidden}main{flex:1;min-height:0;overflow-y:auto}}
+    .native-app body{width:100vw;height:100dvh;max-width:none;min-height:100dvh;margin:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:none}.native-app main{flex:1;min-height:0;overflow-y:auto}
+    .drawer{left:0;width:min(85vw,460px);max-width:calc(100vw - 56px);transform:translateX(-102%);box-shadow:none}.drawer.show{transform:translateX(0)}.drawer::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle 222px at 88px 96px,#c8dfcf 0 99%,#fff 99.35% 100%,transparent 100.5%),radial-gradient(circle 304px at 88px 96px,#e2f1e4 0 99%,#fff 99.35% 100%,transparent 100.5%),radial-gradient(circle 378px at 88px 96px,#f0f8f3 0 99%,#fff 99.35% 100%,transparent 100.5%)}.profile{position:relative;z-index:1;display:grid;grid-template-columns:138px 1fr;gap:14px;align-items:start;height:225px;padding:25px 18px 0;background:transparent;border:0;overflow:visible}.avatar{width:138px;height:138px;border-radius:50%;background:#fff;border:0;display:grid;place-items:center;padding:17px;margin:0}.avatar svg{width:100%;height:100%}.profile-info{padding-top:22px;min-width:0}.profile-code{font-size:26px;font-weight:700;color:#21885f;margin:0 0 4px;line-height:1.1;white-space:nowrap}.profile-name{font-size:18px;font-weight:400;line-height:1.28;text-transform:uppercase;color:#405166}.menu{position:relative;z-index:1;padding:0 8px 22px;background:transparent}.menu-divider{display:none}.menu-item{height:65px;min-height:65px;display:flex;align-items:center;gap:22px;padding:0 9px;background:transparent;border-radius:0;font-size:17px;font-weight:500;color:#302037}.menu-item:hover,.menu-item.current{background:transparent;color:#302037}.menu-icon{width:22px;height:22px;flex:0 0 22px;display:grid;place-items:center;border-radius:50%;background:#258c64;color:transparent;font-size:0}.menu-icon.help{background:transparent;border:2px solid #258c64;color:#258c64;font-size:14px;font-weight:700}.menu-icon.logout{background:transparent;color:#258c64;font-size:21px;border-radius:0}.menu-secondary{margin-top:24px}@media(min-width:521px){.drawer{left:calc(50% - 260px)}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuButton" aria-label="Abrir menú">☰</button>
+    <h1 class="title" id="pageTitle">Ricardo Palma</h1>
+    <button class="icon-btn" aria-label="Notificaciones"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4M2.5 8a9.5 9.5 0 0 1 2.7-6M21.5 8a9.5 9.5 0 0 0-2.7-6"/></svg></button>
+  </header>
+  <main>
+    <svg class="campus-watermark" viewBox="0 0 720 1500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="#bdcec4"><path d="M63 1330V650l296-213 298 213v680H63Z"/><path d="m103 650 256-182 260 182H103Z"/><path d="M166 1330V712h397v618H166Z"/><path d="M95 870h530v28H95zM95 1040h530v28H95zM95 1210h530v28H95z"/></g>
+      <g fill="#eef5f0"><path d="M205 768h62v76h-62zM320 768h62v76h-62zM435 768h62v76h-62zM205 939h62v76h-62zM320 939h62v76h-62zM435 939h62v76h-62zM205 1109h62v76h-62zM320 1109h62v76h-62zM435 1109h62v76h-62z"/><path d="M312 1200h95v130h-95z"/></g>
+      <g fill="none" stroke="#afc2b7" stroke-width="10"><circle cx="360" cy="1320" r="105"/><path d="M278 1320h164M360 1238v164"/></g>
+    </svg>
+    <section class="screen active" id="welcome">
+      <div class="welcome"><h2>Bienvenido a la Nueva Aplicación!</h2><button class="primary" id="startButton">Comencemos</button></div>
+    </section>
+    <section class="screen" id="scheduleScreen">
+      <div class="schedule-tools"><div class="segmented"><button class="selected" data-view="week">Semana</button><button data-view="day">Día</button></div><button class="icon-btn" id="refreshSchedule" aria-label="Volver a la semana actual">⟳</button></div>
+      <div class="weekbar"><button id="prevWeek" aria-label="Semana anterior">‹</button><span>14 / 12 / 2026 to 20 / 12 / 2026</span><button id="nextWeek" aria-label="Semana siguiente">›</button></div>
+      <div class="days" id="days"></div>
+      <div class="agenda" id="weekView"><div class="timecol" id="timecol"></div><div class="grid" id="grid"></div></div>
+      <div class="day-view" id="dayView"></div>
+    </section>
+    <section class="screen" id="notesScreen">
+      <div id="courses"></div>
+    </section>
+    <section class="screen" id="attendanceScreen">
+      <div class="section-title">Cursos del periodo 2026-2</div>
+      <div class="att-list" id="attendanceList"></div>
+    </section>
+  </main>
+  <div class="drawer-scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="Menú lateral">
+    <div class="profile"><div class="avatar"><svg viewBox="0 0 100 100" role="img" aria-label="Avatar genérico"><circle cx="50" cy="34" r="18" fill="#898383"/><path d="M17 87c2-23 15-36 33-36s31 13 33 36H17Z" fill="#898383"/></svg></div><div class="profile-info"><div class="profile-code">202610487</div><div class="profile-name">EGUEZ BASTOS, Ronny Aron</div></div></div>
+    <nav class="menu">
+      <button class="menu-item" data-inactive><span class="menu-icon" aria-hidden="true"></span>Noticias</button>
+      <button class="menu-item" data-inactive><span class="menu-icon" aria-hidden="true"></span>Conferencias</button>
+      <button class="menu-item" data-inactive><span class="menu-icon" aria-hidden="true"></span>Matrícula</button>
+      <button class="menu-item" data-inactive><span class="menu-icon" aria-hidden="true"></span>Aula Virtual</button>
+      <button class="menu-item" data-nav="scheduleScreen"><span class="menu-icon" aria-hidden="true"></span>Horarios</button>
+      <button class="menu-item" data-nav="notesScreen"><span class="menu-icon" aria-hidden="true"></span>Notas</button>
+      <button class="menu-item" data-nav="attendanceScreen"><span class="menu-icon" aria-hidden="true"></span>Asistencia</button>
+      <div class="menu-secondary">
+        <button class="menu-item" data-inactive><span class="menu-icon help" aria-hidden="true">?</span>Ayuda</button>
+        <button class="menu-item" data-inactive><span class="menu-icon logout" aria-hidden="true">↪</span>Cerrar Sesión</button>
+        <button class="menu-item" data-inactive><span class="menu-icon help" aria-hidden="true">i</span>Acerca de</button>
+      </div>
+    </nav>
+  </aside>
+  <script>
+    const courseData=[
+      {code:'BE-0211',name:'Matemática I',group:'02',career:'66',color:'#76230f',items:[
+        {label:'Parcial',code:'PAR1',value:11},
+        {label:'Final',code:'FIN1',value:12},
+        {label:'Práctica 1',code:'PRA1',value:14},
+        {label:'Práctica 2',code:'PRA2',value:10},
+        {label:'Práctica 3',code:'PRA3',value:8},
+        {label:'Práctica 4',code:'PRA4',value:12},
+        {label:'Promedio Final',code:'PROMFINAL',value:12}
+      ]},
+      {code:'BE-0212',name:'Física I',group:'05',career:'66',color:'#168149',items:[
+        {label:'Parcial',code:'PAR1',value:7},
+        {label:'Final',code:'FIN1',value:14},
+        {label:'Laboratorio 1',code:'LAB1',value:0},
+        {label:'Laboratorio 2',code:'LAB2',value:16},
+        {label:'Laboratorio 3',code:'LAB3',value:15},
+        {label:'Laboratorio 4',code:'LAB4',value:10},
+        {label:'Laboratorio 5',code:'LAB5',value:15},
+        {label:'Laboratorio 6',code:'LAB6',value:15},
+        {label:'Laboratorio 7',code:'LAB7',value:11},
+        {label:'Laboratorio 8',code:'LAB8',value:13},
+        {label:'Práctica Teórica 1',code:'PRT1',value:11},
+        {label:'Práctica Teórica 2',code:'PRT2',value:11},
+        {label:'Práctica Teórica 3',code:'PRT3',value:10},
+        {label:'Práctica Teórica 4',code:'PRT4',value:7},
+        {label:'Promedio Final',code:'PROMFINAL',value:12}
+      ]},
+      {code:'EB-0007',name:'Taller de Interpretación y Redacción de Textos',group:'02',career:'500',color:'#df6500',items:[
+        {label:'Práctica 1',code:'PRA1',value:17},
+        {label:'Práctica 2',code:'PRA2',value:12},
+        {label:'Práctica 3',code:'PRA3',value:15},
+        {label:'Práctica 4',code:'PRA4',value:15}
+      ]},
+      {code:'EB-0008',name:'Filosofía y Ética',group:'31',career:'500',color:'#0879a4',items:[
+        {label:'Parcial',code:'PAR1',value:10},
+        {label:'Final',code:'FIN1',value:14},
+        {label:'Práctica 1',code:'PRA1',value:16},
+        {label:'Práctica 2',code:'PRA2',value:16},
+        {label:'Práctica 3',code:'PRA3',value:17}
+      ]},
+      {code:'EB-0009',name:'Psicología General',group:'19',career:'500',color:'#e1a700',items:[
+        {label:'Parcial',code:'PAR1',value:16},
+        {label:'Final',code:'FIN1',value:20},
+        {label:'Práctica 1',code:'PRA1',value:20},
+        {label:'Práctica 2',code:'PRA2',value:16},
+        {label:'Informe 1',code:'INF1',value:17}
+      ]},
+      {code:'EB-0010',name:'Formación Histórica del Perú',group:'01',career:'500',color:'#e52c88',items:[
+        {label:'Parcial',code:'PAR1',value:13},
+        {label:'Final',code:'FIN1',value:12},
+        {label:'Práctica 1',code:'PRA1',value:11},
+        {label:'Práctica 2',code:'PRA2',value:17},
+        {label:'Práctica 3',code:'PRA3',value:19}
+      ]},
+      {code:'EB-0011',name:'Inglés II',group:'04',career:'500',color:'#17997c',items:[
+        {label:'Práctica 1',code:'PRA1',value:19},
+        {label:'Práctica 2',code:'PRA2',value:19},
+        {label:'Práctica 3',code:'PRA3',value:18},
+        {label:'Práctica 4',code:'PRA4',value:18},
+        {label:'Práctica 5',code:'PRA5',value:20}
+      ]},
+      {code:'II-0201',name:'Taller de Desarrollo de Software I',group:'03',career:'500',color:'#39248c',items:[
+        {label:'Taller 1',code:'TTRL1',value:14},
+        {label:'Taller 2',code:'TTRL2',value:14},
+        {label:'Taller 3',code:'TTRL3',value:12},
+        {label:'Taller 4',code:'TTRL4',value:13},
+        {label:'Proyecto Taller',code:'PROYT',value:15},
+        {label:'Promedio Final',code:'PROMFINAL',value:''}
+      ]}
+    ];
+    const weekly=[
+      {day:1,start:0,end:2,name:'Matemática I',code:'BE-0…',color:'#76230f'},
+      {day:1,start:3.5,end:5.5,name:'Taller de Desarrollo de Software I',code:'II-02…',color:'#39248c'},
+      {day:1,start:5.5,end:7.5,name:'Taller de Desarrollo de Software I',code:'II-02…',color:'#39248c'},
+      {day:2,start:0,end:2,name:'Psicología General',code:'EB-00…',color:'#e1a700'},
+      {day:2,start:3.5,end:5.5,name:'Filosofía y Ética',code:'EB-00…',color:'#0879a4'},
+      {day:2,start:6,end:8,name:'Taller de Interpretación y Redacción de Textos',code:'EB-00…',color:'#df6500'},
+      {day:2,start:8,end:10,name:'Inglés II',code:'EB-00…',color:'#17997c'},
+      {day:3,start:0,end:2,name:'Matemática I',code:'BE-0…',color:'#76230f'},
+      {day:3,start:6,end:8,name:'Taller de Desarrollo de Software I',code:'II-02…',color:'#39248c'},
+      {day:4,start:0,end:2,name:'Formación Histórica del Perú',code:'EB-00…',color:'#e52c88'},
+      {day:4,start:3.5,end:5.5,name:'Filosofía y Ética',code:'EB-00…',color:'#0879a4'},
+      {day:4,start:6,end:8,name:'Taller de Interpretación y Redacción de Textos',code:'EB-00…',color:'#df6500'},
+      {day:4,start:8,end:10,name:'Inglés II',code:'EB-00…',color:'#17997c'},
+      {day:5,start:5,end:7.5,name:'Física I',code:'BE-02…',color:'#168149'}
+    ];
+    const weeklyDays={'Matemática I':[1,3],'Física I':[2,5],'Inglés II':[2,4],'Filosofía y Ética':[2,4],'Taller de Interpretación y Redacción de Textos':[2,4],'Taller de Desarrollo de Software I':[1,3]};
+    function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch{return fallback}}
+    const savedGrades=readStore('campus-demo-grades',{}),savedAttendance=readStore('campus-demo-attendance',{});let selectedPeriod='2026-2';
+    function formatGradeCell(val){if(val===''||val===null||val===undefined)return 'No Registra';const n=Number(val);return Number.isNaN(n)?'No Registra':n.toFixed(2)}
+    function renderNotes(){const host=document.getElementById('courses');host.innerHTML='';courseData.forEach(c=>{const el=document.createElement('article');el.className='course-card';el.innerHTML=`<button class="course-head" aria-expanded="false"><span class="course-code"><span class="book"><svg viewBox="0 0 56 36" fill="none" stroke="#258c64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#258c64" d="M3 7c8-4 16-2 25 2v23c-9-4-17-6-25-2z"/><path d="M53 7c-8-4-16-2-25 2v23c9-4 17-6 25-2z"/><path d="M34 13c5-2 9-2 13-1M34 19c5-2 9-2 13-1M34 25c5-2 9-2 13-1"/></svg></span><br>${c.code}</span><span><span class="course-name">${c.name}</span><span class="course-meta">Grupo ${c.group} | Carrera ${c.career}</span></span><span class="course-arrow">⌄</span></button><div class="grade-panel"><div class="grade-inner"><div class="grades"><h3>Notas:</h3>${c.items.map(item=>{const dispVal=formatGradeCell(item.value);const isEmpty=dispVal==='No Registra';return `<div class="grade-row"><span>${item.label}</span><span>${item.code}</span><span class="grade-val" style="${isEmpty?'color:var(--muted);font-weight:500':''}">${dispVal}</span></div>`}).join('')}</div></div></div>`;el.querySelector('.course-head').addEventListener('click',()=>{const open=!el.classList.contains('expanded');host.querySelectorAll('.course-card.expanded').forEach(card=>{if(card!==el){card.classList.remove('expanded');card.querySelector('.course-head').setAttribute('aria-expanded','false')}});el.classList.toggle('expanded',open);el.querySelector('.course-head').setAttribute('aria-expanded',open)});host.append(el)})}
+    function renderAttendance(){
+      const host=document.getElementById('attendanceList');
+      host.innerHTML='';
+      const statusMeta={
+        'P':{label:'P',icon:'✓',color:'#55ad68',textColor:'#55a764'},
+        'F':{label:'F',icon:'×',color:'#df5b54',textColor:'#df5b54'},
+        'T':{label:'T',icon:'✓',color:'#e0a800',textColor:'#d49b00'},
+        'S':{label:'—',icon:'—',color:'#9aa5b1',textColor:'#9aa5b1'}
+      };
+      // Semana 15 a 1 (2 sesiones/sem en cursos de 2 días, 1 sesión/sem en el resto)
+      // - Matemática I (BE-0211): se le quitan 2 presentes random ('S' sin registro) + mantiene 2 faltas y 2 tardanzas
+      // - Física I (BE-0212): se cambia 1 asistencia ('P') por tardanza ('T') -> 3 tardanzas en total + 2 faltas
+      // - Filosofía y Ética (EB-0008): se cambian 2 asistencias ('P') por 1 falta ('F') y 1 tardanza ('T') -> 2 faltas y 3 tardanzas en total
+      const customConfig={
+        'BE-0211':{faltas:[4,18],tardanzas:[1,11],sinRegistro:[8,21]},  // Matemática I (30 sesiones)
+        'BE-0212':{faltas:[6,22],tardanzas:[3,15,9]},                  // Física I (30 sesiones): +1 tardanza
+        'EB-0007':{faltas:[2,19],tardanzas:[8,25],sinRegistro:[]},      // Taller de Interpretación y Redacción de Textos (30 sesiones)
+        'EB-0008':{faltas:[10,14],tardanzas:[4,17,23],sinRegistro:[]},  // Filosofía y Ética (30 sesiones): +1 falta y +1 tardanza
+        'EB-0009':{faltas:[5],tardanzas:[11],sinRegistro:[]},           // Psicología General (15 sesiones)
+        'EB-0010':{faltas:[9],tardanzas:[2,13],sinRegistro:[]},        // Formación Histórica del Perú (15 sesiones)
+        'EB-0011':{faltas:[7],tardanzas:[12,24],sinRegistro:[]},       // Inglés II (30 sesiones)
+        'II-0201':{faltas:[14],tardanzas:[5,20],sinRegistro:[]}        // Taller de Desarrollo de Software I (30 sesiones)
+      };
+      courseData.forEach(c=>{
+        const sessions=[];
+        const days=weeklyDays[c.name]||[4];
+        for(let w=15;w>=1;w--){
+          days.forEach((day,n)=>{
+            const date=new Date(2026,11,14+7*(w-15)+day);
+            sessions.push({
+              week:w,
+              slotIndex:n,
+              date:`${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}/2026`,
+              status:'P'
+            });
+          });
+        }
+        const cfg=customConfig[c.code]||{faltas:[0],tardanzas:[1],sinRegistro:[]};
+        (cfg.faltas||[]).forEach(i=>{if(sessions[i])sessions[i].status='F';});
+        (cfg.tardanzas||[]).forEach(i=>{if(sessions[i]&&sessions[i].status==='P')sessions[i].status='T';});
+        (cfg.sinRegistro||[]).forEach(i=>{if(sessions[i]&&sessions[i].status==='P')sessions[i].status='S';});
+
+        const present=sessions.filter(s=>s.status==='P').length;
+        const missed=sessions.filter(s=>s.status==='F').length;
+        const tardy=sessions.filter(s=>s.status==='T').length;
+        const pct=Math.round(present/sessions.length*100);
+        const card=document.createElement('article');
+        card.className='attendance-card';
+        card.innerHTML=`<button class="att-head" aria-expanded="false"><span class="att-left"><span class="att-code">${c.code}</span><span class="percent">${pct}%</span></span><span><span class="att-course">${c.name}</span><span class="att-meta">Grupo: ${c.group} | P: ${present} | F: ${missed} | T: ${tardy} | J: 0</span></span><span class="att-arrow">›</span></button><div class="weeks">${sessions.map(s=>{const st=statusMeta[s.status]||statusMeta.P;return `<div class="week-row"><span class="week-check" aria-hidden="true" style="color:${st.color};border-color:${st.color};cursor:default;user-select:none">${st.icon}</span><span class="week-date"><strong>Semana ${s.week}</strong>${s.date}</span><span class="week-state" style="color:${st.textColor};user-select:none">${st.label}</span></div>`}).join('')}</div>`;
+        card.querySelector('.att-head').addEventListener('click',()=>{const open=!card.classList.contains('open');card.classList.toggle('open',open);card.querySelector('.att-head').setAttribute('aria-expanded',open)});
+        host.append(card);
+      });
+    }
+    let weekOffset=0,selectedDay=3;
+    function renderSchedule(){
+      const base=new Date(2026,11,14+weekOffset*7),last=new Date(base);
+      last.setDate(base.getDate()+6);
+      const dateLabel=d=>`${String(d.getDate()).padStart(2,'0')} / ${String(d.getMonth()+1).padStart(2,'0')} / ${d.getFullYear()}`;
+      document.querySelector('.weekbar span').textContent=`${dateLabel(base)} to ${dateLabel(last)}`;
+      const dayNames=['lun','mar','mié','jue','vie','sáb','dom'];
+      const days=document.getElementById('days');
+      days.innerHTML='<span class="days-spacer" aria-hidden="true"></span>'+dayNames.map((d,i)=>{
+        const date=new Date(base);
+        date.setDate(base.getDate()+i);
+        const isToday=i===3&&weekOffset===0;
+        const isSel=i===selectedDay;
+        return `<button class="day ${isToday?'today':''} ${isSel?'selected-day':''}" data-day="${i}">${d}<b>${date.getDate()}</b></button>`;
+      }).join('');
+      days.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>{selectedDay=Number(b.dataset.day);renderSchedule()}));
+      const times=document.getElementById('timecol');
+      times.innerHTML=Array.from({length:24},(_,idx)=>{
+        if(idx%2!==0)return '<span></span>';
+        const h24=8+idx/2;
+        const ampm=h24<12?'am':'pm';
+        const h12=h24<=12?h24:h24-12;
+        return `<div class="time-label ${idx===0?'first':''}">${h12} ${ampm}</div>`;
+      }).join('');
+      const grid=document.getElementById('grid');
+      grid.innerHTML='';
+      weekly.forEach(e=>{
+        const item=document.createElement('div');
+        item.className='event';
+        item.style.gridColumn=String(e.day+1);
+        item.style.gridRow=`${Math.round(e.start*2)+1} / ${Math.round(e.end*2)+1}`;
+        item.style.background=e.color;
+        item.innerHTML=`<b>▣ ${e.code}</b>${e.name}`;
+        grid.append(item);
+      });
+      const time=e=>{const v=8+e,h=Math.floor(v),m=Math.round((v-h)*60);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`};
+      const selDate=new Date(base);
+      selDate.setDate(base.getDate()+selectedDay);
+      const dv=document.getElementById('dayView');
+      const items=weekly.filter(e=>e.day===selectedDay).sort((a,b)=>a.start-b.start);
+      dv.innerHTML=`<div class="day-view-title">${dayNames[selectedDay]} ${dateLabel(selDate)}</div>`+(items.map(e=>`<div class="day-event" style="--event:${e.color}"><span>${time(e.start)}–${time(e.end)}</span>${e.name}</div>`).join('')||'<div>Sin clases este día</div>');
+    }
+    renderNotes();renderAttendance();renderSchedule();
+    const screens={welcome:'Ricardo Palma',scheduleScreen:'Horarios',notesScreen:'Notas',attendanceScreen:'Asistencia'};let current='welcome';function navigate(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));current=id;document.getElementById('pageTitle').textContent=screens[id]||'Ricardo Palma';closeDrawer();document.querySelectorAll('.menu-item').forEach(b=>b.classList.toggle('current',b.dataset.nav===id));window.scrollTo({top:0,behavior:'smooth'})}
+    const drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');function openDrawer(){drawer.classList.add('show');scrim.classList.add('show')}function closeDrawer(){drawer.classList.remove('show');scrim.classList.remove('show')}document.getElementById('menuButton').addEventListener('click',openDrawer);document.getElementById('startButton').addEventListener('click',openDrawer);scrim.addEventListener('click',closeDrawer);document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.nav)));
+    document.querySelectorAll('.segmented button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.segmented button').forEach(x=>x.classList.toggle('selected',x===b));const day=b.dataset.view==='day';document.getElementById('weekView').style.display=day?'none':'grid';document.getElementById('days').style.display=day?'none':'grid';document.getElementById('dayView').classList.toggle('show',day)}));document.getElementById('refreshSchedule').addEventListener('click',()=>{weekOffset=0;renderSchedule()});document.getElementById('prevWeek').addEventListener('click',()=>{weekOffset--;renderSchedule()});document.getElementById('nextWeek').addEventListener('click',()=>{weekOffset++;renderSchedule()});
+  </script>
+</body>
+</html>
